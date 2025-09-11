@@ -11,7 +11,6 @@ module ExamsManager
       tempfile = Tempfile.new(['exam', '.pdf'], encoding: 'ascii-8bit')
 
       begin
-        # Download seguro do arquivo
         exam_file.download do |chunk|
           tempfile.write(chunk)
         end

@@ -3,6 +3,8 @@ class ExamsController < ApplicationController
   require 'rtesseract'
   require 'json'
 
+  skip_forgery_protection
+
   def new
     @exam = Exam.new
   end
@@ -12,15 +14,13 @@ class ExamsController < ApplicationController
     @exam = creator.create
 
     if @exam
-      redirect_to @exam, notice: "Exame classificado com sucesso!"
+      render json: @exam, status: :created
     else
-      @exam = Exam.new(exam_params)
-      render :new, alert: "Erro ao processar o exame."
+      render json: { error: "Erro ao processar o exame" }, status: :unprocessable_entity
     end
   rescue => e
     Rails.logger.error "Erro no controller: #{e.message}"
-    @exam = Exam.new(exam_params)
-    render :new, alert: "Erro inesperado ao processar o exame."
+    render json: { error: "Erro inesperado ao processar o exame" }, status: :internal_server_error
   end
 
   def show

@@ -1,0 +1,5 @@
+:concurrency: 5
+:schedule:
+  cleanup_exams:
+    cron: "0 * * * *"
+    class: "CleanupExamsJob"

@@ -19,10 +19,10 @@ module ExamsManager
     private
 
     def execute_creation
-      @exam = Exam.new(params)
+      exam = Exam.new(params)
 
-      if @exam.save
-        @exam # Retorna o exam criado
+      if exam.save
+        exam
       else
         false
       end
