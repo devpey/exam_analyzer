@@ -1,0 +1,11 @@
+<h1>Upload de Exame</h1>
+
+<%= form_with model: @exam, local: true do |form| %>
+  <div>
+    <%= form.label :file, "Selecione o arquivo do exame" %><br>
+    <%= form.file_field :file %>
+  </div>
+  <div>
+    <%= form.submit "Enviar exame" %>
+  </div>
+<% end %>

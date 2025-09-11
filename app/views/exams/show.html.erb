@@ -1,0 +1,12 @@
+<h1>Resultado do Exame</h1>
+
+<p><strong>Tipo:</strong> <%= @exam.exam_type %></p>
+
+<h3>Resultados</h3>
+<ul>
+  <% @exam.results.each do |key, value| %>
+    <li><%= key %>: <%= value %></li>
+  <% end %>
+</ul>
+
+<%= link_to "Novo exame", new_exam_path %>
